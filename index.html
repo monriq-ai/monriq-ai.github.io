@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monriq.ai — Local-First AI Personal CFO & Expense App</title>
+  <style>
+    :root { --bg: #0b0e14; --card: #131924; --border: #232d3f; --text: #e6edf3; --muted: #9aa7b8; --accent: #10b981; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+    header { border-bottom: 1px solid var(--border); padding: 18px 24px; display: flex; justify-content: space-between; align-items: center; max-width: 960px; margin: 0 auto; }
+    .brand { font-weight: 700; font-size: 1.15rem; color: var(--accent); text-decoration: none; }
+    nav a { color: var(--muted); text-decoration: none; margin-left: 20px; font-size: 0.95rem; }
+    nav a:hover { color: var(--text); }
+    main { max-width: 960px; margin: 0 auto; padding: 40px 24px 72px; }
+    .hero { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 36px 28px; margin-bottom: 36px; }
+    .badge { display: inline-block; background: rgba(16,185,129,0.14); color: var(--accent); padding: 4px 12px; border-radius: 999px; font-size: 0.85rem; font-weight: 600; margin-bottom: 12px; }
+    h1 { margin: 0 0 12px; font-size: 2rem; line-height: 1.25; }
+    h2 { margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--border); color: var(--accent); font-size: 1.5rem; }
+    h3 { margin-top: 22px; font-size: 1.05rem; color: #f3f6fa; }
+    p, li { color: var(--muted); }
+    strong { color: var(--text); }
+    a { color: var(--accent); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 24px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+    footer { border-top: 1px solid var(--border); text-align: center; padding: 24px; color: var(--muted); font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="#">Monriq.ai</a>
+    <nav>
+      <a href="#features">Features</a>
+      <a href="#privacy">Privacy Policy</a>
+      <a href="#terms">Terms &amp; Disclaimer</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="badge">Zero Ads &bull; Zero Loans &bull; Local-First Android App</div>
+      <h1>Monriq: AI CFO &amp; Expense App</h1>
+      <p>Take complete command of your money with institutional double-entry precision. Built for privacy: your financial ledger stays on your device, with zero SMS inbox scraping and zero third-party ad tracking.</p>
+      <p><strong>Package ID:</strong> ai.monriq.app &nbsp;|&nbsp; <strong>Support:</strong> <a href="mailto:monriq.ai.support@gmail.com">monriq.ai.support@gmail.com</a></p>
+    </section>
+
+    <section id="features">
+      <div class="grid">
+        <div class="card">
+          <h3>Double-Entry Accounting</h3>
+          <p>Exact mathematical balance-sheet reconciliation across bank accounts, cash, investments, credit cards, and loans.</p>
+        </div>
+        <div class="card">
+          <h3>On-Device Auto-Sync</h3>
+          <p>Optional Notification Access parses UPI and bank payment alerts locally while ignoring OTPs and personal chats—with zero READ_SMS permissions.</p>
+        </div>
+        <div class="card">
+          <h3>Statements &amp; 7-Tab Excel</h3>
+          <p>Import CSV and password-protected bank/CAS PDFs offline with SHA-256 deduplication, and export live formula .xlsx workbooks.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="privacy">
+      <h2>Privacy Policy</h2>
+      <p><strong>Effective Date:</strong> December 27, 2026 &nbsp;|&nbsp; <strong>App:</strong> Monriq: AI CFO &amp; Expense App (<code>ai.monriq.app</code>)</p>
+      <p>Monriq.ai is designed with a strict <strong>local-first, privacy-by-design architecture</strong>. This Privacy Policy explains how Monriq.ai handles data on your Android device.</p>
+
+      <h3>1. No Collection or Sale of Personal Financial Data</h3>
+      <p>All accounts, balances, ledger transactions, budgets, credit card and loan details, wealth lots, and AI CFO purchase analyses are processed and stored <strong>locally on your device</strong>. Monriq.ai does not collect, upload, store on remote servers, rent, or sell your personal financial records to any third party.</p>
+
+      <h3>2. Zero SMS Permissions</h3>
+      <p>Monriq.ai does <strong>not</strong> request or use <code>READ_SMS</code> or <code>RECEIVE_SMS</code> permissions and never accesses your SMS inbox.</p>
+
+      <h3>3. Optional Notification Access (Prominent Disclosure)</h3>
+      <p>If you explicitly enable Auto-Sync and grant Android Notification Access (<code>BIND_NOTIFICATION_LISTENER_SERVICE</code>), Monriq.ai inspects incoming status-bar notifications <strong>strictly on-device</strong> solely to extract structured payment alerts from recognized banks and UPI apps into your local ledger. One-time passwords (OTPs), personal chat messages, promotional alerts, failed payments, and collect requests are automatically ignored and discarded in memory. Notification content is never transmitted off your device. You may revoke this permission anytime in Android Settings.</p>
+
+      <h3>4. Statement Files (CSV &amp; Password-Protected PDFs)</h3>
+      <p>Files you choose through Android's system file picker are parsed strictly on your device. Passwords entered to unlock encrypted bank, credit card, or CAS PDF statements are used only in temporary memory (RAM) during import and are never saved or transmitted.</p>
+
+      <h3>5. Public Exchange Rate Updates &amp; Zero Ads</h3>
+      <p>When an internet connection is available, the app may fetch public, non-personal foreign exchange reference rates (via <code>open.er-api.com</code>) to refresh offline currency caches. No personal identifiers or financial data are sent. Monriq.ai contains <strong>no advertisements</strong> and <strong>no third-party advertising or analytics tracking SDKs</strong>.</p>
+
+      <h3>6. Data Retention, Export &amp; Deletion</h3>
+      <p>Because your data resides exclusively on your device, you remain in full control. You can export encrypted backups or Excel workbooks at any time, permanently wipe all data inside the app via <strong>Vault &rarr; Reset All Data</strong>, or uninstall the app to remove all locally stored records.</p>
+
+      <h3>7. Children's Privacy</h3>
+      <p>Monriq.ai is intended solely for adults aged <strong>18 and over</strong> and does not knowingly collect data from children.</p>
+
+      <h3>8. Contact Us</h3>
+      <p>For privacy inquiries or support requests, email us at <a href="mailto:monriq.ai.support@gmail.com">monriq.ai.support@gmail.com</a>.</p>
+    </section>
+
+    <section id="terms">
+      <h2>Terms of Service &amp; Financial Disclaimer</h2>
+      <p><strong>Effective Date:</strong> December 27, 2026</p>
+      <ul>
+        <li><strong>Personal Organization Tool Only:</strong> Monriq.ai is a personal accounting, budgeting, and expense organization utility. It is not a bank, NBFC, lender, broker, or regulated investment, legal, or tax advisor.</li>
+        <li><strong>No Financial Products or Execution:</strong> Monriq.ai does not offer or broker personal loans, Buy Now Pay Later (BNPL), credit lines, deposits, payment execution, or cryptocurrency trading.</li>
+        <li><strong>Accuracy &amp; User Responsibility:</strong> Quantitative purchase comparisons, FIFO tax-lot estimates (STCG/LTCG), EMI calculations, and FX conversions are provided for informational and personal planning purposes only. Always verify figures against official bank statements and consult a qualified Chartered Accountant or licensed financial advisor before making financial or tax decisions.</li>
+        <li><strong>Local Backups:</strong> Because Monriq.ai does not store your ledger on cloud servers, you are responsible for maintaining encrypted local backups before resetting or changing devices.</li>
+      </ul>
+      <p>Questions regarding these terms may be sent to <a href="mailto:monriq.ai.support@gmail.com">monriq.ai.support@gmail.com</a>.</p>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 Monriq.ai &bull; <a href="#privacy">Privacy Policy</a> &bull; <a href="#terms">Terms &amp; Disclaimer</a> &bull; <a href="mailto:monriq.ai.support@gmail.com">monriq.ai.support@gmail.com</a>
+  </footer>
+</body>
+</html>
