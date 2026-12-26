@@ -1,111 +1,897 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Monriq.ai — Local-First AI Personal CFO & Expense App</title>
+  <title>Monriq.ai — Private AI Personal CFO &amp; Double-Entry Expense App</title>
+  <meta name="description" content="Zero-ad, zero-loan, local-first AI Personal CFO for Android. Exact ₹0.00-variance double-entry accounting, zero READ_SMS auto-sync, locked PDF/CSV import, and live 7-tab .xlsx Excel export." />
+  <meta name="theme-color" content="#05080f" />
+  <link rel="canonical" href="https://monriq-ai.github.io/" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%230b111e' stroke='%2310b981' stroke-width='2'/%3E%3Cpath d='M9 25V11L18 19L27 11V25' fill='none' stroke='%2310b981' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='18' cy='25' r='2.4' fill='%23f59e0b'/%3E%3C/svg%3E" />
+
+  <!-- Open Graph & Social Sharing Preview (WhatsApp, LinkedIn, X) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Monriq.ai" />
+  <meta property="og:url" content="https://monriq-ai.github.io/" />
+  <meta property="og:title" content="Monriq.ai — Private AI Personal CFO. Zero Loans. ₹0.00 Variance." />
+  <meta property="og:description" content="Zero-ad, zero-loan, local-first Android personal finance app with double-entry ₹0.00 proof, Zero-SMS auto-sync, locked Bank/CAS PDF import, offline AI CFO, and 7-tab live Excel export." />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Monriq.ai — Private AI Personal CFO &amp; Expense App" />
+  <meta name="twitter:description" content="Local-first Android Personal CFO. Zero ads, zero loans, zero READ_SMS, ₹0.00 double-entry precision." />
+
   <style>
-    :root { --bg: #0b0e14; --card: #131924; --border: #232d3f; --text: #e6edf3; --muted: #9aa7b8; --accent: #10b981; }
+    :root {
+      --bg: #05080f; --bg-elev: #0a101c; --card: rgba(15, 23, 38, 0.86); --card-solid: #0f1726; --card-alt: #0b111e;
+      --border: rgba(148, 163, 184, 0.16); --border-strong: rgba(16, 185, 129, 0.44);
+      --text: #f8fafc; --muted: #94a3b8; --soft: #cbd5e1;
+      --accent: #10b981; --accent-2: #34d399; --accent-soft: rgba(16, 185, 129, 0.14);
+      --gold: #f59e0b; --gold-soft: rgba(245, 158, 11, 0.14);
+      --rose: #fb7185; --rose-soft: rgba(251, 113, 133, 0.14);
+      --cyan: #38bdf8; --nav-bg: rgba(5, 8, 15, 0.82);
+      --shadow: 0 28px 80px rgba(0, 0, 0, 0.58);
+      --grid-line: rgba(148, 163, 184, 0.05);
+    }
+    [data-theme="light"] {
+      --bg: #f8fafc; --bg-elev: #ffffff; --card: rgba(255, 255, 255, 0.94); --card-solid: #ffffff; --card-alt: #f1f5f9;
+      --border: rgba(15, 23, 42, 0.10); --border-strong: rgba(5, 150, 105, 0.38);
+      --text: #0f172a; --muted: #475569; --soft: #334155;
+      --accent: #059669; --accent-2: #10b981; --accent-soft: rgba(5, 150, 105, 0.10);
+      --gold: #b45309; --gold-soft: rgba(180, 83, 9, 0.10);
+      --rose: #e11d48; --rose-soft: rgba(225, 29, 72, 0.10);
+      --cyan: #0284c7; --nav-bg: rgba(248, 250, 252, 0.90);
+      --shadow: 0 24px 60px rgba(15, 23, 42, 0.10);
+      --grid-line: rgba(15, 23, 42, 0.04);
+    }
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
-    header { border-bottom: 1px solid var(--border); padding: 18px 24px; display: flex; justify-content: space-between; align-items: center; max-width: 960px; margin: 0 auto; }
-    .brand { font-weight: 700; font-size: 1.15rem; color: var(--accent); text-decoration: none; }
-    nav a { color: var(--muted); text-decoration: none; margin-left: 20px; font-size: 0.95rem; }
-    nav a:hover { color: var(--text); }
-    main { max-width: 960px; margin: 0 auto; padding: 40px 24px 72px; }
-    .hero { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 36px 28px; margin-bottom: 36px; }
-    .badge { display: inline-block; background: rgba(16,185,129,0.14); color: var(--accent); padding: 4px 12px; border-radius: 999px; font-size: 0.85rem; font-weight: 600; margin-bottom: 12px; }
-    h1 { margin: 0 0 12px; font-size: 2rem; line-height: 1.25; }
-    h2 { margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--border); color: var(--accent); font-size: 1.5rem; }
-    h3 { margin-top: 22px; font-size: 1.05rem; color: #f3f6fa; }
-    p, li { color: var(--muted); }
-    strong { color: var(--text); }
-    a { color: var(--accent); }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 24px; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
-    footer { border-top: 1px solid var(--border); text-align: center; padding: 24px; color: var(--muted); font-size: 0.9rem; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      background-color: var(--bg); color: var(--text); line-height: 1.65; overflow-x: hidden;
+      background-image:
+        radial-gradient(ellipse 80% 50% at 75% -5%, rgba(16, 185, 129, 0.18), transparent 60%),
+        radial-gradient(ellipse 55% 40% at 10% 15%, rgba(245, 158, 11, 0.10), transparent 55%),
+        linear-gradient(var(--grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+      transition: background-color .25s ease, color .25s ease;
+    }
+    a { color: var(--accent-2); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; border-radius: 6px; }
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+    section { scroll-margin-top: 88px; padding: 72px 0; position: relative; }
+
+    /* Accessibility Skip Link */
+    .skip-link {
+      position: absolute; left: 16px; top: -60px; z-index: 100;
+      background: var(--accent); color: #03150e; padding: 10px 16px; border-radius: 10px; font-weight: 700;
+    }
+    .skip-link:focus { top: 14px; text-decoration: none; }
+
+    /* Sticky Glass Nav + Mobile Drawer */
+    header { position: sticky; top: 0; z-index: 60; background: var(--nav-bg); backdrop-filter: blur(18px); border-bottom: 1px solid var(--border); }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 74px; gap: 14px; }
+    .brand { display: flex; align-items: center; gap: 11px; font-weight: 800; font-size: 1.2rem; color: var(--text); letter-spacing: -0.025em; }
+    .brand:hover { text-decoration: none; }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; align-items: center; gap: 20px; font-size: 0.9rem; }
+    .nav-links a { color: var(--muted); font-weight: 500; transition: color .15s; }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+    .nav-actions { display: flex; align-items: center; gap: 9px; }
+    .menu-toggle { display: none; }
+    .mobile-drawer {
+      display: none; border-top: 1px solid var(--border); background: var(--bg-elev);
+      padding: 16px 24px 22px; box-shadow: var(--shadow);
+    }
+    .mobile-drawer.open { display: block; }
+    .mobile-drawer nav { display: grid; gap: 10px; }
+    .mobile-drawer a { color: var(--soft); font-weight: 600; font-size: 0.96rem; padding: 8px 10px; border-radius: 10px; }
+    .mobile-drawer a:hover { background: var(--card-alt); text-decoration: none; color: var(--accent-2); }
+
+    /* Buttons */
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 22px; border-radius: 12px; font-weight: 700; font-size: 0.94rem; cursor: pointer; border: 1px solid transparent; transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease, background .18s ease; text-decoration: none; }
+    .btn:hover { text-decoration: none; transform: translateY(-2px); }
+    .btn-primary { background: linear-gradient(135deg, var(--accent), #059669); color: #03150e; box-shadow: 0 10px 28px rgba(16, 185, 129, 0.30); }
+    [data-theme="light"] .btn-primary { color: #ffffff; }
+    .btn-primary:hover { box-shadow: 0 14px 36px rgba(16, 185, 129, 0.44); }
+    .btn-ghost { background: var(--card); border-color: var(--border); color: var(--text); backdrop-filter: blur(8px); }
+    .btn-ghost:hover { border-color: var(--border-strong); }
+    .btn-sm { padding: 8px 13px; font-size: 0.83rem; border-radius: 9px; }
+
+    /* Scroll Reveal */
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .55s ease, transform .55s ease; }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+
+    /* Hero */
+    .hero { padding: 60px 0 44px; }
+    .hero-grid { display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 44px; align-items: center; }
+    .pill { display: inline-flex; align-items: center; gap: 9px; padding: 7px 15px; border-radius: 999px; background: var(--accent-soft); border: 1px solid var(--border-strong); color: var(--accent-2); font-size: 0.82rem; font-weight: 700; letter-spacing: 0.02em; margin-bottom: 20px; }
+    .pulse-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 0 rgba(16,185,129,0.7); animation: pulse 2s infinite; }
+    @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(16,185,129,0.7); } 70% { box-shadow: 0 0 0 9px rgba(16,185,129,0); } 100% { box-shadow: 0 0 0 0 rgba(16,185,129,0); } }
+    h1 { margin: 0 0 18px; font-size: clamp(2.25rem, 4.6vw, 3.55rem); line-height: 1.08; letter-spacing: -0.035em; font-weight: 850; }
+    .grad-text { background: linear-gradient(120deg, var(--accent-2) 0%, #34d399 45%, var(--gold) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .lead { font-size: 1.07rem; color: var(--muted); margin: 0 0 28px; max-width: 580px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 30px; }
+    .proof-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; padding-top: 22px; border-top: 1px solid var(--border); }
+    .proof-item strong { display: block; font-size: 1.32rem; font-weight: 800; color: var(--text); letter-spacing: -0.02em; }
+    .proof-item span { font-size: 0.79rem; color: var(--muted); }
+
+    /* Interactive Luxury Phone Stage */
+    .phone-wrap { position: relative; }
+    .phone-glow { position: absolute; inset: -18px; background: radial-gradient(circle at 50% 45%, rgba(16,185,129,0.30), rgba(245,158,11,0.12) 55%, transparent 74%); filter: blur(26px); z-index: 0; pointer-events: none; }
+    .phone-frame {
+      position: relative; z-index: 1; padding: 1.5px; border-radius: 31px;
+      background: linear-gradient(135deg, rgba(16,185,129,0.65), rgba(148,163,184,0.18) 45%, rgba(245,158,11,0.55));
+      box-shadow: var(--shadow);
+    }
+    .phone { background: var(--card-solid); border-radius: 30px; padding: 18px; }
+    .phone-notch { width: 84px; height: 6px; border-radius: 99px; background: var(--border); margin: 0 auto 14px; }
+    .phone-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; font-size: 0.8rem; color: var(--muted); }
+    .phone-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; background: var(--card-alt); padding: 4px; border-radius: 13px; margin-bottom: 15px; border: 1px solid var(--border); }
+    .tab-btn { border: 0; background: transparent; color: var(--muted); padding: 8px 4px; border-radius: 9px; font-size: 0.76rem; font-weight: 700; cursor: pointer; transition: all .15s; }
+    .tab-btn.active { background: var(--card-solid); color: var(--accent-2); box-shadow: 0 3px 10px rgba(0,0,0,0.22); }
+    .mock-panel { display: none; animation: fadeIn .22s ease; }
+    .mock-panel.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    .nw-card { background: linear-gradient(135deg, rgba(16,185,129,0.18), rgba(245,158,11,0.09)); border: 1px solid var(--border-strong); border-radius: 18px; padding: 18px; margin-bottom: 12px; }
+    .nw-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .nw-amount { font-size: 2rem; font-weight: 850; letter-spacing: -0.03em; margin: 6px 0; transition: filter .2s; }
+    .blurred .amt { filter: blur(9px); user-select: none; }
+    .mini-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+    .mini-box { background: var(--card-alt); border: 1px solid var(--border); border-radius: 13px; padding: 12px; font-size: 0.81rem; }
+    .mini-box strong { display: block; font-size: 0.98rem; margin-top: 2px; color: var(--text); }
+    .badge-ok { background: var(--accent-soft); color: var(--accent-2); padding: 3px 9px; border-radius: 99px; font-weight: 700; font-size: 0.72rem; }
+    .badge-warn { background: var(--gold-soft); color: var(--gold); padding: 3px 9px; border-radius: 99px; font-weight: 700; font-size: 0.72rem; }
+    .badge-bad { background: var(--rose-soft); color: var(--rose); padding: 3px 9px; border-radius: 99px; font-weight: 700; font-size: 0.72rem; }
+    .cfo-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .chip { border: 1px solid var(--border); background: var(--card-alt); color: var(--soft); border-radius: 99px; padding: 5px 10px; font-size: 0.75rem; font-weight: 600; cursor: pointer; }
+    .chip.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-2); }
+    .cfo-opt { border: 1px solid var(--border); background: var(--card-alt); border-radius: 13px; padding: 11px 12px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 0.81rem; }
+    .excel-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .xtab { background: var(--accent-soft); border: 1px solid var(--border-strong); color: var(--accent-2); padding: 4px 8px; border-radius: 7px; font-size: 0.73rem; font-weight: 700; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+    /* Marquee Compatibility Strip */
+    .marquee-wrap { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); background: var(--bg-elev); padding: 18px 0; overflow: hidden; }
+    .marquee-label { text-align: center; font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.09em; color: var(--muted); margin-bottom: 12px; font-weight: 700; padding: 0 16px; }
+    .marquee-track { display: flex; gap: 14px; width: max-content; animation: scrollX 34s linear infinite; }
+    .marquee-track:hover { animation-play-state: paused; }
+    @keyframes scrollX { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    .m-chip { background: var(--card); border: 1px solid var(--border); padding: 7px 15px; border-radius: 999px; font-size: 0.84rem; font-weight: 600; color: var(--soft); white-space: nowrap; }
+
+    /* Section Headers & Cards */
+    .sec-head { max-width: 720px; margin-bottom: 38px; }
+    .eyebrow { color: var(--accent-2); font-weight: 800; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 8px; }
+    h2 { margin: 0 0 12px; font-size: clamp(1.75rem, 3.2vw, 2.45rem); letter-spacing: -0.025em; line-height: 1.15; }
+    .sec-head p { margin: 0; color: var(--muted); font-size: 1.02rem; }
+
+    /* 3-Step Onboarding Strip */
+    .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .step-card { position: relative; background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 26px; backdrop-filter: blur(10px); }
+    .step-num { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 11px; background: linear-gradient(135deg, var(--accent-soft), var(--gold-soft)); border: 1px solid var(--border-strong); color: var(--accent-2); font-weight: 850; font-size: 0.92rem; margin-bottom: 14px; }
+    .step-card h3 { margin: 0 0 8px; font-size: 1.12rem; }
+    .step-card p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+
+    .bento { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 28px; backdrop-filter: blur(10px); transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease; }
+    .card:hover { transform: translateY(-3px); border-color: var(--border-strong); box-shadow: 0 18px 46px rgba(0,0,0,0.24); }
+    .icon-box { width: 44px; height: 44px; border-radius: 12px; background: var(--accent-soft); border: 1px solid var(--border-strong); display: inline-flex; align-items: center; justify-content: center; margin-bottom: 16px; color: var(--accent-2); font-size: 1.2rem; }
+    .card h3 { margin: 0 0 10px; font-size: 1.2rem; letter-spacing: -0.015em; }
+    .card p { margin: 0 0 14px; color: var(--muted); font-size: 0.95rem; }
+    .card ul { margin: 0; padding-left: 18px; color: var(--soft); font-size: 0.9rem; }
+    .card li { margin-bottom: 6px; }
+
+    /* Comparison Matrix */
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 20px; background: var(--card); box-shadow: var(--shadow); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.94rem; }
+    th, td { text-align: left; padding: 16px 20px; border-bottom: 1px solid var(--border); }
+    th { background: var(--card-alt); font-weight: 800; font-size: 0.9rem; }
+    tr:last-child td { border-bottom: 0; }
+    .col-monriq { color: var(--accent-2); font-weight: 700; background: rgba(16,185,129,0.05); }
+    .col-comp { color: var(--muted); }
+
+    /* Grids */
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .vault-box { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 22px; }
+    .vault-box h3 { margin: 0 0 8px; font-size: 1.02rem; color: var(--accent-2); }
+    .vault-box p { margin: 0; font-size: 0.89rem; color: var(--muted); }
+
+    /* Dynamic Post-Launch Slots */
+    .hidden-slot { display: none; }
+    .shot-card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; padding: 14px; }
+    .shot-card img { width: 100%; border-radius: 12px; display: block; border: 1px solid var(--border); }
+    .shot-card p { margin: 10px 0 0; font-size: 0.86rem; color: var(--soft); font-weight: 600; }
+    .review-card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 22px; }
+    .stars { color: var(--gold); letter-spacing: 2px; font-size: 0.95rem; margin-bottom: 8px; }
+    .review-meta { font-size: 0.82rem; color: var(--muted); margin-top: 12px; }
+
+    /* FAQ */
+    .faq-list { display: grid; gap: 12px; max-width: 860px; }
+    details { background: var(--card); border: 1px solid var(--border); border-radius: 15px; padding: 18px 22px; transition: border-color .15s; }
+    details[open] { border-color: var(--border-strong); }
+    summary { font-weight: 700; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; color: var(--accent-2); font-size: 1.25rem; font-weight: 700; }
+    details[open] summary::after { content: "−"; }
+    details p { margin: 12px 0 0; color: var(--muted); font-size: 0.94rem; }
+
+    /* Launch Banner */
+    .banner-frame { padding: 1.5px; border-radius: 25px; background: linear-gradient(135deg, rgba(16,185,129,0.55), rgba(148,163,184,0.16) 50%, rgba(245,158,11,0.45)); box-shadow: var(--shadow); }
+    .banner { background: linear-gradient(135deg, var(--card-solid), rgba(16,185,129,0.14) 65%, rgba(245,158,11,0.08)); border-radius: 24px; padding: 40px 34px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; }
+    .banner p { margin: 0; color: var(--soft); max-width: 580px; }
+
+    /* Legal & Trust Hub */
+    .legal-hub { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
+    .legal-pill { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 999px; background: var(--card); border: 1px solid var(--border); color: var(--soft); font-size: 0.85rem; font-weight: 600; }
+    .legal-pill:hover { border-color: var(--border-strong); color: var(--accent-2); text-decoration: none; }
+    .legal-card { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 34px; }
+    .legal-card h3 { margin: 24px 0 6px; font-size: 1.05rem; color: var(--text); scroll-margin-top: 96px; }
+    .legal-card p, .legal-card li { color: var(--muted); font-size: 0.94rem; }
+    .grievance-box { margin-top: 14px; background: var(--card-alt); border: 1px solid var(--border-strong); border-radius: 14px; padding: 18px 20px; }
+    code { background: var(--card-alt); padding: 2px 6px; border-radius: 6px; font-size: 0.86em; color: var(--accent-2); border: 1px solid var(--border); }
+
+    /* Footer */
+    footer { border-top: 1px solid var(--border); padding: 54px 0 34px; background: var(--bg-elev); }
+    .foot-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 28px; margin-bottom: 34px; }
+    .foot-grid h4 { margin: 0 0 12px; font-size: 0.92rem; color: var(--text); }
+    .foot-grid a { display: block; color: var(--muted); font-size: 0.88rem; margin-bottom: 8px; }
+    .foot-bottom { border-top: 1px solid var(--border); padding-top: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 0.84rem; color: var(--muted); }
+
+    @media (max-width: 960px) {
+      .hero-grid, .steps-grid, .bento, .grid-4, .grid-3, .foot-grid { grid-template-columns: 1fr; }
+      .proof-strip { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { display: none; }
+      .menu-toggle { display: inline-flex; }
+      section { padding: 54px 0; }
+      .legal-card, .banner { padding: 24px 20px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .pulse-dot, .marquee-track { animation: none; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+    }
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
   <header>
-    <a class="brand" href="#">Monriq.ai</a>
-    <nav>
-      <a href="#features">Features</a>
-      <a href="#privacy">Privacy Policy</a>
-      <a href="#terms">Terms &amp; Disclaimer</a>
-    </nav>
+    <div class="container nav">
+      <a class="brand" href="#">
+        <svg width="32" height="32" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect width="36" height="36" rx="10" fill="#0b111e" stroke="#10b981" stroke-width="1.6"/>
+          <path d="M9 25V11L18 19L27 11V25" stroke="#10b981" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="18" cy="25" r="2.3" fill="#f59e0b"/>
+        </svg>
+        Monriq<span>.ai</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#how-it-works">How It Works</a>
+        <a href="#features">Features</a>
+        <a href="#compare">Why Monriq</a>
+        <a href="#security">Security</a>
+        <a href="#faq">FAQ</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#terms">Terms</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="themeToggle" class="btn btn-ghost btn-sm" type="button" aria-pressed="false" aria-label="Switch between Obsidian Dark and Minimalist Light mode">☀ Light</button>
+        <a class="btn btn-primary btn-sm js-cta-link" href="#launch">Join Beta</a>
+        <button id="menuToggle" class="btn btn-ghost btn-sm menu-toggle" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open navigation menu">☰ Menu</button>
+      </div>
+    </div>
+    <div id="mobileMenu" class="mobile-drawer" hidden>
+      <nav aria-label="Mobile navigation">
+        <a href="#how-it-works">How It Works (30s)</a>
+        <a href="#features">Features</a>
+        <a href="#compare">Why Switch to Monriq</a>
+        <a href="#security">Security &amp; Privacy Vault</a>
+        <a href="#roadmap">Product Roadmap</a>
+        <a href="#faq">FAQ</a>
+        <a href="#privacy">Privacy Policy &amp; DPDP Rights</a>
+        <a href="#terms">Terms &amp; Trademarks</a>
+      </nav>
+    </div>
   </header>
 
-  <main>
+  <main id="main-content">
+    <!-- GEMINI_SLOT: HERO -->
     <section class="hero">
-      <div class="badge">Zero Ads &bull; Zero Loans &bull; Local-First Android App</div>
-      <h1>Monriq: AI CFO &amp; Expense App</h1>
-      <p>Take complete command of your money with institutional double-entry precision. Built for privacy: your financial ledger stays on your device, with zero SMS inbox scraping and zero third-party ad tracking.</p>
-      <p><strong>Package ID:</strong> ai.monriq.app &nbsp;|&nbsp; <strong>Support:</strong> <a href="mailto:monriq.ai.support@gmail.com">monriq.ai.support@gmail.com</a></p>
-    </section>
+      <div class="container hero-grid">
+        <div>
+          <div class="pill"><span class="pulse-dot"></span><span id="launchBadgeText">Zero Ads &bull; Zero Loans &bull; Local-First Android</span></div>
+          <h1>Your Private AI CFO. <span class="grad-text">Zero Loans. ₹0.00 Variance.</span></h1>
+          <p class="lead">Traditional expense trackers scrape your SMS inbox to sell personal loans and BNPL credit lines. Monriq.ai brings institutional double-entry accounting, an offline purchase-decision AI CFO, and boardroom Excel exports—stored strictly on your phone with Android sandboxing, Biometric Lock, and AES-256-GCM encrypted backups.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary js-cta-link" href="#launch">Request Founding Beta Access</a>
+            <a class="btn btn-ghost" href="#compare">Monriq vs. Lending Trackers</a>
+          </div>
+          <div class="proof-strip" id="heroMetrics">
+            <div class="proof-item"><strong>₹0.00</strong><span>Balance-Sheet Variance</span></div>
+            <div class="proof-item"><strong>0 SMS</strong><span>Zero READ_SMS / Ads</span></div>
+            <div class="proof-item"><strong>7-Tab</strong><span>Live =SUM() .xlsx</span></div>
+            <div class="proof-item"><strong>20+</strong><span>Languages &amp; FX</span></div>
+          </div>
+        </div>
 
-    <section id="features">
-      <div class="grid">
-        <div class="card">
-          <h3>Double-Entry Accounting</h3>
-          <p>Exact mathematical balance-sheet reconciliation across bank accounts, cash, investments, credit cards, and loans.</p>
-        </div>
-        <div class="card">
-          <h3>On-Device Auto-Sync</h3>
-          <p>Optional Notification Access parses UPI and bank payment alerts locally while ignoring OTPs and personal chats—with zero READ_SMS permissions.</p>
-        </div>
-        <div class="card">
-          <h3>Statements &amp; 7-Tab Excel</h3>
-          <p>Import CSV and password-protected bank/CAS PDFs offline with SHA-256 deduplication, and export live formula .xlsx workbooks.</p>
+        <div class="phone-wrap">
+          <div class="phone-glow" aria-hidden="true"></div>
+          <div class="phone-frame">
+            <div class="phone" id="phoneDemo" aria-label="Interactive Monriq.ai preview">
+              <div class="phone-notch"></div>
+              <div class="phone-top">
+                <span><strong>Monriq.ai</strong> &bull; Live Interactive Preview</span>
+                <button id="blurToggle" class="btn btn-ghost btn-sm" type="button" aria-pressed="false">👁 Blur</button>
+              </div>
+              <div class="phone-tabs" role="tablist">
+                <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-tab="home">Net Worth</button>
+                <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="cfo">AI CFO</button>
+                <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="proof">₹0.00 Proof</button>
+                <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="excel">7-Tab .xlsx</button>
+              </div>
+
+              <div class="mock-panel active" id="tab-home" role="tabpanel">
+                <div class="nw-card">
+                  <div class="nw-row"><span style="font-size:0.78rem;color:var(--muted);">Total Net Worth (Demo Data)</span><span class="badge-ok">✓ ₹0.00 PROOF</span></div>
+                  <div class="nw-amount amt">₹14,85,000</div>
+                  <div style="font-size:0.82rem;color:var(--soft);">Safe to Spend Today: <strong class="amt" style="color:var(--accent-2);">₹2,450</strong></div>
+                </div>
+                <div class="mini-grid">
+                  <div class="mini-box"><span style="color:var(--muted);">Total Assets</span><strong class="amt">₹17,20,000</strong></div>
+                  <div class="mini-box"><span style="color:var(--muted);">Total Liabilities</span><strong class="amt">₹2,35,000</strong></div>
+                </div>
+                <div class="mini-box" style="margin-top:10px;">
+                  <span style="color:var(--muted);">Auto-Sync Engine (Zero READ_SMS)</span>
+                  <strong style="font-size:0.84rem;">UPI &amp; Bank Alerts Parsed On-Device &bull; OTPs Ignored</strong>
+                </div>
+              </div>
+
+              <div class="mock-panel" id="tab-cfo" role="tabpanel">
+                <div style="font-size:0.78rem;color:var(--muted);margin-bottom:6px;">Tap a purchase to test the offline AI CFO:</div>
+                <div class="cfo-chips">
+                  <button class="chip active" type="button" data-scenario="shoes">₹10,000 Shoes</button>
+                  <button class="chip" type="button" data-scenario="watch">$200 Watch</button>
+                  <button class="chip" type="button" data-scenario="phone">₹45,000 Phone</button>
+                </div>
+                <div class="cfo-opt"><div><strong>Option A: Buy Now (Cash)</strong><br><span id="cfoBuyDesc" style="color:var(--muted);">Uses 38% of monthly free surplus</span></div><span id="cfoBuyTag" class="badge-warn">AMBER</span></div>
+                <div class="cfo-opt"><div><strong>Option B: Delay 30 Days &amp; Pin Goal</strong><br><span id="cfoDelayDesc" style="color:var(--muted);">₹333/day sinking fund &bull; Zero stress</span></div><span class="badge-ok">BEST</span></div>
+                <div class="cfo-opt"><div><strong>Option C: 6-Mo Card EMI (16% APR)</strong><br><span id="cfoEmiDesc" style="color:var(--muted);">₹680+ hidden interest &amp; GST leak</span></div><span class="badge-bad">AVOID</span></div>
+              </div>
+
+              <div class="mock-panel" id="tab-proof" role="tabpanel">
+                <div class="mini-box" style="margin-bottom:10px;">
+                  <span class="badge-ok">MATHEMATICAL DOUBLE-ENTRY</span>
+                  <strong class="amt" style="margin-top:6px;">Assets − Liabilities = Net Worth</strong>
+                  <span style="color:var(--muted);font-size:0.8rem;">Every account, card, loan &amp; investment reconciles to the exact paisa.</span>
+                </div>
+                <div class="mini-box">
+                  <span style="color:var(--muted);">SHA-256 Statement Vault</span>
+                  <strong style="font-size:0.86rem;">100% Duplicate Blocking Across CSV &amp; Locked PDFs</strong>
+                </div>
+              </div>
+
+              <div class="mock-panel" id="tab-excel" role="tabpanel">
+                <div class="mini-box">
+                  <span class="badge-ok">BINARY .XLSX &bull; LIVE =SUM() FORMULAS</span>
+                  <strong style="margin-top:6px;">CA-Ready 7-Tab Executive Workbook</strong>
+                  <span style="color:var(--muted);font-size:0.8rem;">Opens cleanly in Microsoft Excel &amp; Google Sheets with zero security warnings.</span>
+                  <div class="excel-tabs">
+                    <span class="xtab">1_Executive_CFO</span><span class="xtab">2_Bank_Ledger</span><span class="xtab">3_Analytics</span>
+                    <span class="xtab">4_FIFO_Lots</span><span class="xtab">5_FX_Rates</span><span class="xtab">6_Credit_Cards</span><span class="xtab">7_Loans</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <section id="privacy">
-      <h2>Privacy Policy</h2>
-      <p><strong>Effective Date:</strong> December 27, 2026 &nbsp;|&nbsp; <strong>App:</strong> Monriq: AI CFO &amp; Expense App (<code>ai.monriq.app</code>)</p>
-      <p>Monriq.ai is designed with a strict <strong>local-first, privacy-by-design architecture</strong>. This Privacy Policy explains how Monriq.ai handles data on your Android device.</p>
+    <!-- Compatibility Marquee -->
+    <div class="marquee-wrap" aria-label="Supported local alert and statement formats">
+      <div class="marquee-label">On-Device Alert &amp; Statement Format Support (Independent Tool &bull; Zero Bank Logins &bull; See <a href="#trademarks">Trademarks</a>)</div>
+      <div class="marquee-track">
+        <span class="m-chip">HDFC Bank CSV &amp; PDF</span><span class="m-chip">SBI Statements</span><span class="m-chip">ICICI &amp; Axis Bank</span>
+        <span class="m-chip">Kotak Mahindra</span><span class="m-chip">Google Pay UPI Alerts</span><span class="m-chip">PhonePe &amp; Paytm</span>
+        <span class="m-chip">CRED Card Alerts</span><span class="m-chip">NSDL / CDSL Locked CAS PDF</span><span class="m-chip">20 Global Currencies (NRI Ready)</span>
+        <span class="m-chip">20 Languages + Arabic RTL</span>
+        <span class="m-chip">HDFC Bank CSV &amp; PDF</span><span class="m-chip">SBI Statements</span><span class="m-chip">ICICI &amp; Axis Bank</span>
+        <span class="m-chip">Kotak Mahindra</span><span class="m-chip">Google Pay UPI Alerts</span><span class="m-chip">PhonePe &amp; Paytm</span>
+        <span class="m-chip">CRED Card Alerts</span><span class="m-chip">NSDL / CDSL Locked CAS PDF</span><span class="m-chip">20 Global Currencies (NRI Ready)</span>
+        <span class="m-chip">20 Languages + Arabic RTL</span>
+      </div>
+    </div>
 
-      <h3>1. No Collection or Sale of Personal Financial Data</h3>
-      <p>All accounts, balances, ledger transactions, budgets, credit card and loan details, wealth lots, and AI CFO purchase analyses are processed and stored <strong>locally on your device</strong>. Monriq.ai does not collect, upload, store on remote servers, rent, or sell your personal financial records to any third party.</p>
-
-      <h3>2. Zero SMS Permissions</h3>
-      <p>Monriq.ai does <strong>not</strong> request or use <code>READ_SMS</code> or <code>RECEIVE_SMS</code> permissions and never accesses your SMS inbox.</p>
-
-      <h3>3. Optional Notification Access (Prominent Disclosure)</h3>
-      <p>If you explicitly enable Auto-Sync and grant Android Notification Access (<code>BIND_NOTIFICATION_LISTENER_SERVICE</code>), Monriq.ai inspects incoming status-bar notifications <strong>strictly on-device</strong> solely to extract structured payment alerts from recognized banks and UPI apps into your local ledger. One-time passwords (OTPs), personal chat messages, promotional alerts, failed payments, and collect requests are automatically ignored and discarded in memory. Notification content is never transmitted off your device. You may revoke this permission anytime in Android Settings.</p>
-
-      <h3>4. Statement Files (CSV &amp; Password-Protected PDFs)</h3>
-      <p>Files you choose through Android's system file picker are parsed strictly on your device. Passwords entered to unlock encrypted bank, credit card, or CAS PDF statements are used only in temporary memory (RAM) during import and are never saved or transmitted.</p>
-
-      <h3>5. Public Exchange Rate Updates &amp; Zero Ads</h3>
-      <p>When an internet connection is available, the app may fetch public, non-personal foreign exchange reference rates (via <code>open.er-api.com</code>) to refresh offline currency caches. No personal identifiers or financial data are sent. Monriq.ai contains <strong>no advertisements</strong> and <strong>no third-party advertising or analytics tracking SDKs</strong>.</p>
-
-      <h3>6. Data Retention, Export &amp; Deletion</h3>
-      <p>Because your data resides exclusively on your device, you remain in full control. You can export encrypted backups or Excel workbooks at any time, permanently wipe all data inside the app via <strong>Vault &rarr; Reset All Data</strong>, or uninstall the app to remove all locally stored records.</p>
-
-      <h3>7. Children's Privacy</h3>
-      <p>Monriq.ai is intended solely for adults aged <strong>18 and over</strong> and does not knowingly collect data from children.</p>
-
-      <h3>8. Contact Us</h3>
-      <p>For privacy inquiries or support requests, email us at <a href="mailto:monriq.ai.support@gmail.com">monriq.ai.support@gmail.com</a>.</p>
+    <!-- GEMINI_SLOT: HOW_IT_WORKS -->
+    <section id="how-it-works">
+      <div class="container reveal">
+        <div class="sec-head">
+          <div class="eyebrow">How It Works in 30 Seconds</div>
+          <h2>From Cluttered Alerts to Boardroom Clarity—Offline</h2>
+          <p>No mandatory sign-up wall, no bank passwords, and no spammy loan onboarding.</p>
+        </div>
+        <div class="steps-grid">
+          <article class="step-card">
+            <div class="step-num">01</div>
+            <h3>Start Clean at ₹0.00</h3>
+            <p>Launch straight into Personal Mode (Obsidian Dark or Minimalist Light), pin your wealth quote, and turn on Biometric Lock &amp; 1-tap Privacy Blur.</p>
+          </article>
+          <article class="step-card">
+            <div class="step-num">02</div>
+            <h3>Auto-Sync or Drop Statements</h3>
+            <p>Opt in to Zero-SMS Notification Access for live UPI/bank alerts—or pick real CSVs and password-protected Bank/CAS PDFs with SHA-256 deduplication.</p>
+          </article>
+          <article class="step-card">
+            <div class="step-num">03</div>
+            <h3>Ask Your AI CFO &amp; Export</h3>
+            <p>Compare Buy Now vs. 30-Day Delay vs. EMI offline, verify exact <strong>₹0.00 Proof</strong>, and share a live 7-tab <code>=SUM()</code> Excel workbook anytime.</p>
+          </article>
+        </div>
+      </div>
     </section>
 
-    <section id="terms">
-      <h2>Terms of Service &amp; Financial Disclaimer</h2>
-      <p><strong>Effective Date:</strong> December 27, 2026</p>
-      <ul>
-        <li><strong>Personal Organization Tool Only:</strong> Monriq.ai is a personal accounting, budgeting, and expense organization utility. It is not a bank, NBFC, lender, broker, or regulated investment, legal, or tax advisor.</li>
-        <li><strong>No Financial Products or Execution:</strong> Monriq.ai does not offer or broker personal loans, Buy Now Pay Later (BNPL), credit lines, deposits, payment execution, or cryptocurrency trading.</li>
-        <li><strong>Accuracy &amp; User Responsibility:</strong> Quantitative purchase comparisons, FIFO tax-lot estimates (STCG/LTCG), EMI calculations, and FX conversions are provided for informational and personal planning purposes only. Always verify figures against official bank statements and consult a qualified Chartered Accountant or licensed financial advisor before making financial or tax decisions.</li>
-        <li><strong>Local Backups:</strong> Because Monriq.ai does not store your ledger on cloud servers, you are responsible for maintaining encrypted local backups before resetting or changing devices.</li>
-      </ul>
-      <p>Questions regarding these terms may be sent to <a href="mailto:monriq.ai.support@gmail.com">monriq.ai.support@gmail.com</a>.</p>
+    <!-- GEMINI_SLOT: FEATURES (Extensible via MONRIQ_SITE_CONFIG.extraFeatures) -->
+    <section id="features" style="padding-top:24px;">
+      <div class="container reveal">
+        <div class="sec-head">
+          <div class="eyebrow">Institutional Architecture</div>
+          <h2>Everything Your Personal CFO Needs—Zero Credit Upsells</h2>
+          <p>Built with financial-operations discipline, then simplified so everyday users can run their entire money life in seconds.</p>
+        </div>
+        <div class="bento" id="featuresGrid">
+          <article class="card">
+            <div class="icon-box" aria-hidden="true">⚖</div>
+            <h3>1. Exact ₹0.00-Variance Double-Entry Ledger</h3>
+            <p>Every rupee across bank accounts, cash, investments, fixed assets, credit cards, and loans reconciles mathematically—never loose single-entry lists.</p>
+            <ul>
+              <li>Tap <strong>₹0.00 Proof</strong> anytime to inspect your live Balance Sheet</li>
+              <li>Clean Edit, Delete &amp; Reverse with zero phantom balances</li>
+              <li>Credit card APR interest leak &amp; loan tenure payoff trackers</li>
+            </ul>
+          </article>
+          <article class="card">
+            <div class="icon-box" aria-hidden="true">⚡</div>
+            <h3>2. Zero-SMS Auto-Sync &amp; Statement Vault</h3>
+            <p>Parse live UPI and bank payment alerts strictly on-device without requesting <code>READ_SMS</code>, and import encrypted bank/CAS statements offline.</p>
+            <ul>
+              <li>Automatic blocklist for OTPs, chats, promos &amp; UPI collect requests</li>
+              <li>Password-protected Bank &amp; NSDL/CDSL CAS PDFs unlocked strictly in RAM</li>
+              <li>SHA-256 deduplication stops duplicate entries across overlapping files</li>
+            </ul>
+          </article>
+          <article class="card">
+            <div class="icon-box" aria-hidden="true">◈</div>
+            <h3>3. 100% Offline Quantitative AI CFO</h3>
+            <p>Ask purchase questions in plain language or voice and get instant Emerald/Amber/Rose Decision Cards backed by your live cash-flow surplus.</p>
+            <ul>
+              <li>Compare <strong>Buy Now</strong> vs. <strong>30-Day Delay Goal</strong> vs. <strong>Card EMI</strong></li>
+              <li>Pin a sinking-fund savings goal directly to your Home screen</li>
+              <li>Works even in Airplane Mode with zero cloud profiling or API fees</li>
+            </ul>
+          </article>
+          <article class="card">
+            <div class="icon-box" aria-hidden="true">▦</div>
+            <h3>4. Wealth OS, 7-Tab Formula Excel &amp; 20 Languages</h3>
+            <p>Track FIFO investment lots (STCG/LTCG estimates), 20+ currencies for India &amp; NRIs, and export real binary <code>.xlsx</code> workbooks with live <code>=SUM()</code> formulas.</p>
+            <ul>
+              <li>Dual Dark Obsidian &amp; Crisp White Minimalist themes + 2×1 Home Widget</li>
+              <li>20 languages including Hindi, Bengali, Marathi, Tamil &amp; Arabic RTL</li>
+              <li>Share directly to Excel, Google Sheets, or your CA</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- GEMINI_SLOT: COMPARISON -->
+    <section id="compare">
+      <div class="container reveal">
+        <div class="sec-head">
+          <div class="eyebrow">Why Users Switch</div>
+          <h2>Monriq.ai vs. Lending &amp; SMS-Scraping Expense Trackers</h2>
+          <p>When an expense app makes its money selling BNPL and personal loans, your financial behavior is its product. Monriq.ai stays strictly on your side.</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Capability</th>
+                <th class="col-monriq">Monriq.ai (Local-First AI CFO)</th>
+                <th>Traditional Lending / SMS Trackers</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Core Business Model</strong></td><td class="col-monriq">✓ Free Core &bull; Zero Ads &bull; Zero Loan Offers</td><td class="col-comp">Cross-sells BNPL, credit lines &amp; personal loans</td></tr>
+              <tr><td><strong>SMS Inbox Permission</strong></td><td class="col-monriq">✓ Zero READ_SMS / RECEIVE_SMS permissions</td><td class="col-comp">Often demands full SMS inbox scraping</td></tr>
+              <tr><td><strong>Data Sovereignty</strong></td><td class="col-monriq">✓ 100% On-Device (Works in Airplane Mode)</td><td class="col-comp">Synced to cloud servers &amp; underwriting profiles</td></tr>
+              <tr><td><strong>Accounting Rigor</strong></td><td class="col-monriq">✓ Double-Entry Balance Sheet (₹0.00 Proof)</td><td class="col-comp">Basic single-entry spend categories</td></tr>
+              <tr><td><strong>Bank &amp; CAS Statements</strong></td><td class="col-monriq">✓ CSV + Locked Bank/CAS PDF + SHA-256 Dedupe</td><td class="col-comp">Limited manual uploads or none</td></tr>
+              <tr><td><strong>Purchase Intelligence</strong></td><td class="col-monriq">✓ Offline AI CFO: Buy vs. 30-Day Delay vs. EMI</td><td class="col-comp">Promotes Pay-Later EMIs at checkout</td></tr>
+              <tr><td><strong>CA &amp; Excel Export</strong></td><td class="col-monriq">✓ 7-Tab Binary .xlsx with Live =SUM() Formulas</td><td class="col-comp">Flat CSV or restricted behind paywalls</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- GEMINI_SLOT: SECURITY -->
+    <section id="security">
+      <div class="container reveal">
+        <div class="sec-head">
+          <div class="eyebrow">Privacy by Architecture</div>
+          <h2>Engineered Like a Vault—Not a Loan Funnel</h2>
+          <p>Every permission and data flow is designed for strict 2026 Google Play, Indian DPDP, and global privacy standards.</p>
+        </div>
+        <div class="grid-4">
+          <div class="vault-box"><h3>Zero SMS Access</h3><p>No <code>READ_SMS</code> or <code>RECEIVE_SMS</code> in our Android manifest. Optional Notification Access includes a mandatory Prominent Disclosure.</p></div>
+          <div class="vault-box"><h3>RAM-Only PDF Unlock</h3><p>Passwords entered to unlock bank, card, or NSDL CAS PDFs stay strictly in temporary RAM and are never stored.</p></div>
+          <div class="vault-box"><h3>Biometrics &amp; Blur</h3><p>Protect your app with Fingerprint/PIN lock and hide all balances in public with 1-tap Privacy Blur.</p></div>
+          <div class="vault-box"><h3>AES-256-GCM Backups</h3><p>Export encrypted local backups anytime, or wipe all on-device records instantly via <strong>Vault &rarr; Reset All Data</strong>.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GEMINI_SLOT: SCREENSHOTS (Auto-unhides when MONRIQ_SITE_CONFIG.screenshots has items) -->
+    <section id="screenshots" class="hidden-slot">
+      <div class="container">
+        <div class="sec-head">
+          <div class="eyebrow">Real Android Captures</div>
+          <h2>Inside Monriq.ai on Android</h2>
+          <p>Real device screenshots captured on Android in Obsidian Dark and Minimalist Light modes.</p>
+        </div>
+        <div class="grid-3" id="screenshotsGrid"></div>
+      </div>
+    </section>
+
+    <!-- GEMINI_SLOT: CUSTOMER_REVIEWS (Auto-unhides when MONRIQ_SITE_CONFIG.reviews has items) -->
+    <section id="reviews" class="hidden-slot">
+      <div class="container">
+        <div class="sec-head">
+          <div class="eyebrow">Verified Play Store Feedback</div>
+          <h2>Trusted by Early Founders &amp; Finance Professionals</h2>
+          <p>Real reviews from Android users running Monriq.ai in production.</p>
+        </div>
+        <div class="grid-3" id="reviewsGrid"></div>
+      </div>
+    </section>
+
+    <!-- GEMINI_SLOT: ROADMAP -->
+    <section id="roadmap">
+      <div class="container reveal">
+        <div class="sec-head">
+          <div class="eyebrow">Product Trajectory</div>
+          <h2>Built to Grow With Your Wealth</h2>
+        </div>
+        <div class="grid-3" id="roadmapGrid">
+          <div class="vault-box"><span class="badge-ok">NOW &bull; V1.0 ANDROID</span><h3 style="margin-top:10px;">Core Private AI CFO</h3><p>Double-entry ₹0.00 ledger, Zero-SMS Auto-Sync, locked PDF/CSV vault, FIFO Wealth OS, 2×1 Widget, and 7-Tab live Excel export.</p></div>
+          <div class="vault-box"><span class="badge-warn">PHASE 2 &bull; NEXT</span><h3 style="margin-top:10px;">Windows PC Web Companion</h3><p>WhatsApp-style encrypted QR pairing to a widescreen desktop Executive Excel Studio—still keeping your phone as the primary vault.</p></div>
+          <div class="vault-box"><span class="badge-ok" style="background:rgba(56,189,248,0.14);color:var(--cyan);">PHASE 3 &bull; FUTURE</span><h3 style="margin-top:10px;">Optional Pro &amp; Sovereign Suite</h3><p>Optional Google Play Billing Pro tiers, advanced family-office reporting, and strictly opt-in CASA-certified statement connectors.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GEMINI_SLOT: FAQ -->
+    <section id="faq">
+      <div class="container reveal">
+        <div class="sec-head">
+          <div class="eyebrow">Straight Answers</div>
+          <h2>Frequently Asked Questions</h2>
+        </div>
+        <div class="faq-list">
+          <details open>
+            <summary>What makes Monriq.ai different from other Indian expense trackers?</summary>
+            <p>Monriq.ai (<code>ai.monriq.app</code>) is a zero-ad, zero-loan, local-first AI Personal CFO built on mathematical double-entry accounting. Unlike lending-backed trackers, we never scrape your SMS inbox, never upload your ledger to cloud underwriting servers, and never pitch BNPL or personal loans.</p>
+          </details>
+          <details>
+            <summary>Does Monriq.ai offer personal loans, BNPL, or investment advice?</summary>
+            <p>No. Monriq.ai is strictly a personal accounting and financial organization utility. It does not offer or broker loans, credit lines, BNPL, banking/payment execution, or regulated investment or tax advice.</p>
+          </details>
+          <details>
+            <summary>How does Auto-Sync work without READ_SMS permission?</summary>
+            <p>Only if you explicitly opt in after reviewing our Prominent Disclosure screen, Monriq.ai uses Android Notification Access (<code>BIND_NOTIFICATION_LISTENER_SERVICE</code>) locally on-device to extract payment alerts from recognized bank and UPI apps—automatically ignoring OTPs, personal chats, promotional messages, and UPI collect requests.</p>
+          </details>
+          <details>
+            <summary>Does the AI CFO send my balances to external AI servers?</summary>
+            <p>No. Monriq.ai's Quantitative AI CFO runs 100% locally and works even in Airplane Mode. The only optional background network call fetches public INR exchange reference rates from <code>open.er-api.com</code> with zero personal identifiers sent.</p>
+          </details>
+          <details>
+            <summary>How can I export or permanently delete my data?</summary>
+            <p>Your ledger lives exclusively on your Android device. Export AES-256-GCM encrypted backups or 7-tab <code>.xlsx</code> Excel files anytime, wipe everything permanently via <strong>Vault &rarr; Reset All Data</strong>, or uninstall the app.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- GEMINI_SLOT: LAUNCH_CTA -->
+    <section id="launch">
+      <div class="container reveal">
+        <div class="banner-frame">
+          <div class="banner">
+            <div>
+              <div class="pill" style="margin-bottom:12px;">Android Launch &bull; Package ID: ai.monriq.app</div>
+              <h2 id="launchHeadline">Take Back Control of Your Financial Clarity.</h2>
+              <p id="launchSubtext">Join the Founding Android Closed Beta for Monriq.ai—100% free core, zero ads, zero loan spam, works offline—or contact our founder support team directly.</p>
+            </div>
+            <div class="cta-row" style="margin:0;">
+              <a id="primaryLaunchBtn" class="btn btn-primary" href="mailto:monriq.ai.support@gmail.com?subject=Monriq.ai%20Founding%20Closed%20Beta%20Access&body=Hi%20Monriq.ai%20Team%2C%0A%0APlease%20add%20my%20Google%20Play%20Gmail%20ID%20to%20the%20Monriq.ai%20Android%20Closed%20Beta%3A%20">Join Founding Beta</a>
+              <a class="btn btn-ghost" href="#privacy">Read Privacy Policy</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GEMINI_SLOT: PRIVACY_POLICY (Google Play Compliance Anchor: #privacy) -->
+    <section id="privacy">
+      <div class="container reveal">
+        <div class="legal-hub" aria-label="Legal quick navigation">
+          <a class="legal-pill" href="#privacy">1. Privacy Policy</a>
+          <a class="legal-pill" href="#grievance">2. DPDP Grievance &amp; User Rights</a>
+          <a class="legal-pill" href="#terms">3. Terms &amp; Disclaimer</a>
+          <a class="legal-pill" href="#trademarks">4. Third-Party Trademarks</a>
+        </div>
+
+        <div class="legal-card">
+          <div class="eyebrow">Google Play, India DPDP &amp; Global Compliance</div>
+          <h2>Privacy Policy</h2>
+          <p><strong>Effective Date:</strong> December 27, 2026 &nbsp;|&nbsp; <strong>App:</strong> Monriq: AI CFO &amp; Expense App (<code>ai.monriq.app</code>) &nbsp;|&nbsp; <strong>Website:</strong> <code>https://monriq-ai.github.io/</code></p>
+          <p>Monriq.ai is designed with a strict <strong>local-first, privacy-by-design architecture</strong>. This Privacy Policy explains how both the Monriq.ai Android app and this website handle information.</p>
+
+          <h3>1. No Collection or Sale of Personal Financial Data</h3>
+          <p>All accounts, balances, ledger transactions, budgets, credit card and loan details, wealth lots, and AI CFO purchase analyses are processed and stored <strong>locally on your device</strong> inside Android's sandboxed storage (with optional Biometric Lock and AES-256-GCM encrypted backup exports). Monriq.ai does not collect, upload, store on remote servers, rent, or sell your personal financial records to any third party.</p>
+
+          <h3>2. Zero SMS Permissions</h3>
+          <p>Monriq.ai does <strong>not</strong> request or use <code>READ_SMS</code> or <code>RECEIVE_SMS</code> permissions and never accesses your SMS inbox.</p>
+
+          <h3>3. Optional Notification Access (Prominent Disclosure)</h3>
+          <p>If you explicitly enable Auto-Sync and grant Android Notification Access (<code>BIND_NOTIFICATION_LISTENER_SERVICE</code>), Monriq.ai inspects incoming status-bar notifications <strong>strictly on-device</strong> solely to extract structured payment alerts from recognized banks and UPI apps into your local ledger. One-time passwords (OTPs), personal chat messages, promotional alerts, failed payments, and collect requests are automatically ignored and discarded in memory. Notification content is never transmitted off your device. You may revoke this permission anytime in Android Settings.</p>
+
+          <h3>4. Statement Files (CSV &amp; Password-Protected PDFs)</h3>
+          <p>Files you choose through Android's system file picker are parsed strictly on your device. Passwords entered to unlock encrypted bank, credit card, or CAS PDF statements are used only in temporary memory (RAM) during import and are never saved or transmitted.</p>
+
+          <h3>5. Public Exchange Rate Updates &amp; Zero Ads</h3>
+          <p>When an internet connection is available, the app may fetch public, non-personal foreign exchange reference rates (via <code>open.er-api.com</code>) to refresh offline currency caches. No personal identifiers or financial data are sent. Monriq.ai contains <strong>no advertisements</strong> and <strong>no third-party advertising or analytics tracking SDKs</strong>.</p>
+
+          <h3>6. Website, Hosting Logs &amp; Voluntary Support / Beta Emails</h3>
+          <p>This website sets <strong>zero cookies</strong> and loads <strong>zero third-party advertising or analytics scripts</strong>. Standard web-server connection logs (such as IP address and browser user-agent) are handled by GitHub Pages (GitHub, Inc.) to deliver the site securely over HTTPS. If you voluntarily email us for support or to join the Android Closed Beta, your email address and message are used solely to respond to you or send your Play Store beta invite, are never shared with marketers, and will be deleted upon your request.</p>
+
+          <h3>7. Data Retention, Export &amp; Deletion</h3>
+          <p>Because your app data resides exclusively on your device, you remain in full control. You can export AES-256-GCM encrypted backups or Excel workbooks at any time, permanently wipe all data inside the app via <strong>Vault &rarr; Reset All Data</strong>, or uninstall the app to remove all locally stored records.</p>
+
+          <h3>8. Children's Privacy</h3>
+          <p>Monriq.ai is intended solely for adults aged <strong>18 and over</strong> and does not knowingly collect personal data from children.</p>
+
+          <h3 id="grievance">9. User Rights &amp; Grievance Redressal (India DPDP Act &amp; Global Rights)</h3>
+          <p>Under India's Digital Personal Data Protection (DPDP) Act, 2023 and applicable rules, Data Principals have the right to access, correct, update, or erase personal data held by us (such as support or beta emails), designate a nominee, and seek grievance redressal—and may approach the Data Protection Board of India if a grievance remains unresolved. International users (including under EU/UK GDPR and US state privacy laws such as CCPA/CPRA) may similarly request access, correction, deletion, or restriction of any voluntary correspondence; Monriq.ai does not sell or share personal data for cross-context behavioral advertising.</p>
+          <div class="grievance-box">
+            <strong>Privacy Contact &amp; Grievance Redressal Desk:</strong> Founder &amp; Privacy Officer, Monriq.ai<br />
+            <strong>Email:</strong> <a href="mailto:monriq.ai.support@gmail.com">monriq.ai.support@gmail.com</a><br />
+            <strong>Target Response Timeline:</strong> Within 30 days of receipt (well within India's 90-day statutory ceiling).
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GEMINI_SLOT: TERMS (Legal Anchor: #terms) -->
+    <section id="terms" style="padding-top:0;">
+      <div class="container reveal">
+        <div class="legal-card">
+          <div class="eyebrow">Legal Notice &amp; Disclosures</div>
+          <h2>Terms of Service &amp; Financial Disclaimer</h2>
+          <p><strong>Effective Date:</strong> December 27, 2026</p>
+          <ul>
+            <li><strong>Personal Organization Tool Only:</strong> Monriq.ai is a personal accounting, budgeting, and expense organization utility. It is not a bank, NBFC, Account Aggregator, lender, broker, or SEBI/RBI-regulated investment, legal, or tax advisor.</li>
+            <li><strong>No Financial Products or Execution:</strong> Monriq.ai does not offer or broker personal loans, Buy Now Pay Later (BNPL), credit lines, deposits, payment execution, or cryptocurrency trading.</li>
+            <li><strong>Accuracy &amp; User Responsibility:</strong> Quantitative purchase comparisons, FIFO tax-lot estimates (STCG/LTCG), EMI calculations, and FX conversions are provided for informational and personal planning purposes only. Always verify figures against official bank statements and consult a qualified Chartered Accountant or licensed financial advisor before making financial or tax decisions.</li>
+            <li><strong>Local Backups:</strong> Because Monriq.ai does not store your ledger on cloud servers, you are responsible for maintaining encrypted local backups before resetting or changing devices.</li>
+          </ul>
+
+          <h3 id="trademarks">Third-Party Trademarks &amp; Non-Affiliation Disclaimer</h3>
+          <p>All third-party product names, bank names, UPI app names, depositories, and spreadsheet software trademarks referenced on this website to indicate local alert or statement-format compatibility—including HDFC Bank, SBI, ICICI Bank, Axis Bank, Kotak Mahindra Bank, Google Pay, PhonePe, Paytm, CRED, NSDL, CDSL, Microsoft Excel, Google Sheets, Android, and Google Play—are the property of their respective trademark owners. Monriq.ai is an independent software utility and is <strong>not affiliated with, sponsored by, endorsed by, or partnered with</strong> any of these organizations, nor with the Reserve Bank of India (RBI), SEBI, or NPCI.</p>
+
+          <p>Questions regarding these terms may be sent to <a href="mailto:monriq.ai.support@gmail.com">monriq.ai.support@gmail.com</a>.</p>
+        </div>
+      </div>
     </section>
   </main>
 
   <footer>
-    &copy; 2026 Monriq.ai &bull; <a href="#privacy">Privacy Policy</a> &bull; <a href="#terms">Terms &amp; Disclaimer</a> &bull; <a href="mailto:monriq.ai.support@gmail.com">monriq.ai.support@gmail.com</a>
+    <div class="container">
+      <div class="foot-grid">
+        <div>
+          <strong style="font-size:1.1rem;">Monriq.ai</strong>
+          <p style="color:var(--muted);font-size:0.88rem;margin:8px 0 0;max-width:330px;">Private, local-first AI Personal CFO and double-entry expense manager for Android. Zero ads, zero loans, zero SMS scraping.</p>
+        </div>
+        <div>
+          <h4>Product</h4>
+          <a href="#how-it-works">How It Works</a>
+          <a href="#features">Core Pillars</a>
+          <a href="#compare">Why Switch</a>
+          <a href="#security">Security Vault</a>
+          <a href="#roadmap">Roadmap</a>
+          <a href="#faq">FAQ</a>
+        </div>
+        <div>
+          <h4>Legal &amp; Compliance</h4>
+          <a href="#privacy">Privacy Policy</a>
+          <a href="#grievance">DPDP Grievance &amp; Rights</a>
+          <a href="#terms">Terms &amp; Financial Disclaimer</a>
+          <a href="#trademarks">Third-Party Trademarks</a>
+        </div>
+        <div>
+          <h4>Support &amp; Launch</h4>
+          <a href="mailto:monriq.ai.support@gmail.com">monriq.ai.support@gmail.com</a>
+          <a href="#launch">Android Beta / Download</a>
+          <span style="color:var(--muted);font-size:0.84rem;">Package: ai.monriq.app</span>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>&copy; 2026 Monriq.ai. All rights reserved. Personal financial organization tool only—not a bank or NBFC.</span>
+        <span>HTTPS Verified &bull; Zero cookies &bull; Zero third-party trackers</span>
+      </div>
+    </div>
   </footer>
+
+  <script>
+    /* =========================================================================
+       GEMINI FUTURE-EDIT CONFIG — Update values below after Launch / Reviews /
+       New Features without rewriting layout HTML. Empty arrays stay hidden.
+       ========================================================================= */
+    window.MONRIQ_SITE_CONFIG = {
+      launchStage: "closed_beta", // Switch to "live" after Mission 6
+      playStoreUrl: "",           // Paste Google Play Store URL after Mission 6
+      liveMetrics: [],            // Example: [{ value: "10K+", label: "Active Installs" }, { value: "4.9★", label: "Play Rating" }]
+      extraFeatures: [],          // Example: [{ icon: "★", title: "5. New Feature", summary: "...", bullets: ["...", "..."] }]
+      screenshots: [],            // Example: [{ src: "assets/shot-1.png", caption: "Home Net Worth & ₹0.00 Proof" }]
+      reviews: []                 // Example: [{ rating: 5, quote: "...", author: "Name", date: "Jan 2027" }]
+    };
+
+    (function () {
+      var cfg = window.MONRIQ_SITE_CONFIG;
+
+      // 1. Auto-upgrade CTA buttons when Play Store URL goes live
+      if (cfg.launchStage === "live" && cfg.playStoreUrl) {
+        document.getElementById("launchBadgeText").textContent = "Live on Google Play • Zero Ads • Zero Loans";
+        document.querySelectorAll(".js-cta-link").forEach(function (a) {
+          a.href = cfg.playStoreUrl; a.target = "_blank"; a.rel = "noopener";
+          a.textContent = "Get it on Google Play";
+        });
+        var pBtn = document.getElementById("primaryLaunchBtn");
+        pBtn.href = cfg.playStoreUrl; pBtn.target = "_blank"; pBtn.rel = "noopener";
+        pBtn.textContent = "Download on Google Play";
+        document.getElementById("launchSubtext").textContent = "Download Monriq: AI CFO & Expense App free on Google Play—zero ads, zero loan offers, 100% private on-device.";
+      }
+
+      // 2. Render live traction metrics if populated
+      if (cfg.liveMetrics && cfg.liveMetrics.length) {
+        var mWrap = document.getElementById("heroMetrics");
+        mWrap.innerHTML = cfg.liveMetrics.map(function (m) {
+          return '<div class="proof-item"><strong>' + m.value + '</strong><span>' + m.label + '</span></div>';
+        }).join("");
+      }
+
+      // 3. Append any newly added features cleanly to Bento grid
+      if (cfg.extraFeatures && cfg.extraFeatures.length) {
+        var fGrid = document.getElementById("featuresGrid");
+        cfg.extraFeatures.forEach(function (f) {
+          var el = document.createElement("article");
+          el.className = "card";
+          var lis = (f.bullets || []).map(function (b) { return "<li>" + b + "</li>"; }).join("");
+          el.innerHTML = '<div class="icon-box" aria-hidden="true">' + (f.icon || "✦") + '</div><h3>' + f.title + '</h3><p>' + f.summary + '</p><ul>' + lis + '</ul>';
+          fGrid.appendChild(el);
+        });
+      }
+
+      // 4. Auto-reveal Screenshots gallery when populated
+      if (cfg.screenshots && cfg.screenshots.length) {
+        document.getElementById("screenshots").classList.remove("hidden-slot");
+        document.getElementById("screenshotsGrid").innerHTML = cfg.screenshots.map(function (s) {
+          return '<div class="shot-card"><img src="' + s.src + '" alt="' + s.caption + '" loading="lazy" /><p>' + s.caption + '</p></div>';
+        }).join("");
+      }
+
+      // 5. Auto-reveal Verified Play Store Reviews when populated
+      if (cfg.reviews && cfg.reviews.length) {
+        document.getElementById("reviews").classList.remove("hidden-slot");
+        document.getElementById("reviewsGrid").innerHTML = cfg.reviews.map(function (r) {
+          var stars = "★".repeat(r.rating || 5);
+          return '<div class="review-card"><div class="stars" aria-label="' + (r.rating || 5) + ' out of 5 stars">' + stars + '</div><p style="margin:0;color:var(--soft);font-size:0.93rem;">“' + r.quote + '”</p><div class="review-meta"><strong>' + r.author + '</strong> &bull; ' + (r.date || "Verified User") + '</div></div>';
+        }).join("");
+      }
+
+      // Theme toggle (Obsidian Dark <-> Minimalist Light)
+      var root = document.documentElement;
+      var themeBtn = document.getElementById("themeToggle");
+      themeBtn.addEventListener("click", function () {
+        var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        root.setAttribute("data-theme", next);
+        themeBtn.textContent = next === "dark" ? "☀ Light" : "☾ Obsidian";
+        themeBtn.setAttribute("aria-pressed", String(next === "light"));
+      });
+
+      // Mobile Hamburger Menu Drawer
+      var menuBtn = document.getElementById("menuToggle");
+      var mobileMenu = document.getElementById("mobileMenu");
+      function closeMenu() {
+        mobileMenu.classList.remove("open");
+        mobileMenu.hidden = true;
+        menuBtn.setAttribute("aria-expanded", "false");
+        menuBtn.textContent = "☰ Menu";
+      }
+      menuBtn.addEventListener("click", function () {
+        var opening = mobileMenu.hidden;
+        mobileMenu.hidden = !opening;
+        mobileMenu.classList.toggle("open", opening);
+        menuBtn.setAttribute("aria-expanded", String(opening));
+        menuBtn.textContent = opening ? "✕ Close" : "☰ Menu";
+      });
+      mobileMenu.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("click", closeMenu);
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && !mobileMenu.hidden) closeMenu();
+      });
+
+      // Interactive Privacy Blur
+      var phone = document.getElementById("phoneDemo");
+      var blurBtn = document.getElementById("blurToggle");
+      blurBtn.addEventListener("click", function () {
+        var on = phone.classList.toggle("blurred");
+        blurBtn.textContent = on ? "👁 Show" : "👁 Blur";
+        blurBtn.setAttribute("aria-pressed", String(on));
+      });
+
+      // Interactive Phone Tabs
+      var tabs = document.querySelectorAll(".tab-btn");
+      tabs.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          tabs.forEach(function (b) {
+            b.classList.remove("active");
+            b.setAttribute("aria-selected", "false");
+          });
+          document.querySelectorAll(".mock-panel").forEach(function (p) { p.classList.remove("active"); });
+          btn.classList.add("active");
+          btn.setAttribute("aria-selected", "true");
+          document.getElementById("tab-" + btn.getAttribute("data-tab")).classList.add("active");
+        });
+      });
+
+      // Interactive AI CFO Scenario Switcher
+      var scenarios = {
+        shoes: { buy: "Uses 38% of monthly free surplus", tag: "AMBER", cls: "badge-warn", delay: "₹333/day sinking fund • Zero stress", emi: "₹680+ hidden interest & GST leak" },
+        watch: { buy: "₹16,800 FX impact (2% markup alert)", tag: "AMBER", cls: "badge-warn", delay: "₹560/day for 30 days • Keeps cash buffer", emi: "₹1,140+ APR interest & forex fee" },
+        phone: { buy: "Breaches monthly safe-to-spend ceiling", tag: "HOLD", cls: "badge-bad", delay: "Split into 90-day goal • ₹500/day", emi: "₹3,100+ total interest & processing fee" }
+      };
+      var chips = document.querySelectorAll(".chip");
+      chips.forEach(function (c) {
+        c.addEventListener("click", function () {
+          chips.forEach(function (x) { x.classList.remove("active"); });
+          c.classList.add("active");
+          var s = scenarios[c.getAttribute("data-scenario")];
+          document.getElementById("cfoBuyDesc").textContent = s.buy;
+          var t = document.getElementById("cfoBuyTag");
+          t.textContent = s.tag; t.className = s.cls;
+          document.getElementById("cfoDelayDesc").textContent = s.delay;
+          document.getElementById("cfoEmiDesc").textContent = s.emi;
+        });
+      });
+
+      // Scroll-reveal entrance polish
+      var reveals = document.querySelectorAll(".reveal");
+      if ("IntersectionObserver" in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("in");
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+        reveals.forEach(function (el) { io.observe(el); });
+      } else {
+        reveals.forEach(function (el) { el.classList.add("in"); });
+      }
+    })();
+  </script>
 </body>
 </html>
